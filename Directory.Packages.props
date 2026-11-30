@@ -17,10 +17,10 @@
     <PackageVersion Include="ParametersManagement.LibFileParameters" Version="1.0.9818.30580" />
     <PackageVersion Include="ParametersManagement.LibParameters" Version="1.0.9818.30580" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
-    <PackageVersion Include="SystemTools.BackgroundTasks" Version="1.0.9811.42356" />
-    <PackageVersion Include="SystemTools.SharedKernel" Version="1.0.9811.42356" />
-    <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9811.42356" />
-    <PackageVersion Include="SystemTools.TestApiContracts" Version="1.0.9811.42356" />
+    <PackageVersion Include="SystemTools.BackgroundTasks" Version="1.0.9830.30861" />
+    <PackageVersion Include="SystemTools.SharedKernel" Version="1.0.9830.30861" />
+    <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9830.30861" />
+    <PackageVersion Include="SystemTools.TestApiContracts" Version="1.0.9830.30861" />
     <PackageVersion Include="ToolsManagement.ApiClientsManagement" Version="1.0.9818.30674" />
     <PackageVersion Include="ToolsManagement.DatabasesManagement" Version="1.0.9818.30674" />
     <PackageVersion Include="ToolsManagement.FileManagersMain" Version="1.0.9818.30674" />
