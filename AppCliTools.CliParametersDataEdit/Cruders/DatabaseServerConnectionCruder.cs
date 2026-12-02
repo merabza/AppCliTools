@@ -54,8 +54,8 @@ public sealed class DatabaseServerConnectionCruder : ParCruder<DatabaseServerCon
         IHttpClientFactory? httpClientFactory, IParametersManager parametersManager,
         Dictionary<string, DatabaseServerConnectionData> currentValuesDictionary,
         Func<DatabaseServerConnectionData, ApiClients, CancellationToken, ValueTask<Result<IDatabaseManager>>>
-            createDatabaseManager, Func<string, IReadOnlyList<DatabaseServerConnectionUsage>>? getUsages = null) :
-        base(parametersManager, currentValuesDictionary, "Database Server Connection", "Database Server Connections")
+            createDatabaseManager, Func<string, IReadOnlyList<DatabaseServerConnectionUsage>>? getUsages = null) : base(
+        parametersManager, currentValuesDictionary, "Database Server Connection", "Database Server Connections")
     {
         _application = application;
         _logger = logger;
