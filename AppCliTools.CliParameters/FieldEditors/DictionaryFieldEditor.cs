@@ -20,8 +20,22 @@ public sealed class DictionaryFieldEditor<TCruder, TItemData> : FieldEditor<Dict
 
     public override CliMenuSet GetSubMenu(object record)
     {
-        Dictionary<string, TItemData> currentValuesDict = GetValue(record) ?? [];
+        Dictionary<string, TItemData>? currentValuesDict = GetValue(record);
+        if (currentValuesDict is null)
+        {
+            //თუ ველის მნიშვნელობა null-ია, შევქმნათ ცარიელი dictionary და დავუბრუნოთ record-ს,
+            //რომ შემდგომი ცვლილებები რეფერენსით აისახოს თვით თვისებაში
+            currentValuesDict = [];
+            SetValue(record, currentValuesDict);
+        }
+
         return _cruderFactory(currentValuesDict).GetListMenu();
+    }
+
+    public override void SetDefault(ItemData currentItem)
+    {
+        //ნაგულისხმევად ცარიელი dictionary, რომ ახლადშექმნილ ჩანაწერს არ ჰქონდეს null
+        SetValue(currentItem, []);
     }
 
     public override string GetValueStatus(object? record)
