@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using AppCliTools.CliMenu;
 using AppCliTools.CliParameters;
 using AppCliTools.CliParameters.FieldEditors;
 using AppCliTools.CliParametersEdit.FieldEditors;
@@ -14,15 +15,21 @@ namespace AppCliTools.CliParametersEdit.Cruders;
 
 public sealed class FileStorageCruder : ParCruder<FileStorageData>
 {
+    //ფაილსაცავის გამოყენების ადგილები ფაილსაცავის სახელით. მათ აპლიკაცია იძლევა. null — რაოდენობა სტატუსში არ ჩანს და
+    //ადგილების სია მენიუში არ არის (ფაილსაცავის არჩევა)
+    private readonly Func<string, IReadOnlyList<ItemUsage>>? _getUsages;
+
     private readonly ILogger _logger;
 
     //public კონსტრუქტორი საჭიროა. გამოიყენება რეფლექსიით DictionaryFieldEditor-ში
     // ReSharper disable once MemberCanBePrivate.Global
     public FileStorageCruder(ILogger logger, IParametersManager parametersManager,
-        Dictionary<string, FileStorageData> currentValuesDictionary) : base(parametersManager, currentValuesDictionary,
+        Dictionary<string, FileStorageData> currentValuesDictionary,
+        Func<string, IReadOnlyList<ItemUsage>>? getUsages = null) : base(parametersManager, currentValuesDictionary,
         "File Storage", "File Storages")
     {
         _logger = logger;
+        _getUsages = getUsages;
         FieldEditors.Add(new FileStoragePathFieldEditor(nameof(FileStorageData.FileStoragePath), true));
         FieldEditors.Add(new TextFieldEditor(nameof(FileStorageData.UserName)));
         FieldEditors.Add(new TextFieldEditor(nameof(FileStorageData.Password), null, false,
@@ -102,7 +109,19 @@ public sealed class FileStorageCruder : ParCruder<FileStorageData>
     public override string? GetStatusFor(string name)
     {
         var fileStorage = (FileStorageData?)GetItemByName(name);
-        return fileStorage?.FileStoragePath;
+        return _getUsages is null
+            ? fileStorage?.FileStoragePath
+            : ItemUsages.AddUsageCount(fileStorage?.FileStoragePath, _getUsages(name));
+    }
+
+    public override void FillDetailsSubMenu(CliMenuSet itemSubMenuSet, string itemName)
+    {
+        base.FillDetailsSubMenu(itemSubMenuSet, itemName);
+
+        if (_getUsages is not null)
+        {
+            ItemUsages.AddMenuItems(itemSubMenuSet, _getUsages(itemName));
+        }
     }
 
     protected override ItemData CreateNewItem(string? recordKey, ItemData? defaultItemData)

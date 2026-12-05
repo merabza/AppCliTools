@@ -5,6 +5,7 @@ using AppCliTools.CliParameters.FieldEditors;
 using AppCliTools.CliParametersEdit.CliMenuCommands;
 using AppCliTools.CliParametersEdit.Cruders;
 using AppCliTools.CliParametersEdit.FieldEditors;
+using AppCliTools.CliTools.CliMenuCommands;
 using Moq;
 using ParametersManagement.LibFileParameters.Interfaces;
 using ParametersManagement.LibFileParameters.Models;
@@ -72,5 +73,45 @@ public sealed class SmartSchemaCruderTests
         // Assert
         Assert.Single(CliMenuTestAccess.GetMenuItems(listMenu),
             x => x.CliMenuCommand is GenerateStandardSmartSchemasCliMenuCommand);
+    }
+
+    //the list of the application's parameters editor also counts the places that use a schema; a schema has no other
+    //status
+    [Fact]
+    public void GetStatusFor_WhenUsagesAreGiven_ShowsTheUsageCount()
+    {
+        // Act & Assert
+        Assert.Equal("Usage count: 1", CreateSutWithUsages().GetStatusFor("Daily"));
+        Assert.Null(SmartSchemaCruder.Create(_parametersManager.Object).GetStatusFor("Daily"));
+    }
+
+    //the places come right after the fields; choosing one goes to its menu
+    [Fact]
+    public void GetItemMenu_WhenUsagesAreGiven_ListsThePlacesAsMenuLinksAfterTheFields()
+    {
+        // Act
+        List<CliMenuItem> menuItems = CliMenuTestAccess.GetMenuItems(CreateSutWithUsages().GetItemMenu("Daily"));
+
+        // Assert
+        Assert.Equal(["Details", "Editor/Smart Schema Name"],
+            menuItems.Select(x => x.MenuItemName).SkipLast(1).TakeLast(2));
+        Assert.Equal("Editor",
+            Assert.Single(menuItems.Select(x => x.CliMenuCommand).OfType<InfoCliMenuCommand>()).GetMenuLinkToGo());
+    }
+
+    [Fact]
+    public void GetItemMenu_WithoutUsages_ListsNoPlaces()
+    {
+        // Act
+        CliMenuSet itemMenu = SmartSchemaCruder.Create(_parametersManager.Object).GetItemMenu("Daily");
+
+        // Assert
+        Assert.DoesNotContain(CliMenuTestAccess.GetMenuItems(itemMenu), x => x.CliMenuCommand is InfoCliMenuCommand);
+    }
+
+    private SmartSchemaCruder CreateSutWithUsages()
+    {
+        return new SmartSchemaCruder(_parametersManager.Object, _smartSchemas,
+            name => name == "Daily" ? [new ItemUsage("Editor/Smart Schema Name", "Editor")] : []);
     }
 }
