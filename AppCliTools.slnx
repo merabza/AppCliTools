@@ -38,6 +38,7 @@
         <Project Path="AppCliTools.CliParametersDataEdit.Tests/AppCliTools.CliParametersDataEdit.Tests.csproj" />
         <Project Path="AppCliTools.CliParametersEdit.Tests/AppCliTools.CliParametersEdit.Tests.csproj" />
         <Project Path="AppCliTools.CliTools.Tests/AppCliTools.CliTools.Tests.csproj" />
+        <Project Path="AppCliTools.LibDataInput.Tests/AppCliTools.LibDataInput.Tests.csproj" />
     </Folder>
     <Folder Name="/ToolsManagement/">
         <Project Path="../ToolsManagement/ToolsManagement.ApiClientsManagement/ToolsManagement.ApiClientsManagement.csproj" />

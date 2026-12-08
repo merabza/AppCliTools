@@ -2,4 +2,7 @@
   <ItemGroup>
     <PackageReference Include="SystemTools.SystemToolsShared" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AppCliTools.LibDataInput.Tests" />
+  </ItemGroup>
 </Project>

@@ -5,13 +5,24 @@ namespace AppCliTools.LibDataInput;
 
 public sealed class IntDataInput : DataInput
 {
+    private readonly Action<int> _clearCurrentInput;
     private readonly int _defaultValue;
     private readonly string _fieldName;
+    private readonly Func<ConsoleKeyInfo> _readKey;
 
-    public IntDataInput(string fieldName, int defaultValue = 0)
+    public IntDataInput(string fieldName, int defaultValue = 0) : this(fieldName, defaultValue,
+        () => Console.ReadKey(true), ClearCurrentInput)
+    {
+    }
+
+    //lets tests feed the keys and watch the line clearing without a real console
+    internal IntDataInput(string fieldName, int defaultValue, Func<ConsoleKeyInfo> readKey,
+        Action<int> clearCurrentInput)
     {
         _fieldName = fieldName;
         _defaultValue = defaultValue;
+        _readKey = readKey;
+        _clearCurrentInput = clearCurrentInput;
     }
 
     public int Value { get; private set; }
@@ -25,7 +36,7 @@ public sealed class IntDataInput : DataInput
         var sb = new StringBuilder();
         while (true)
         {
-            ConsoleKeyInfo ch = Console.ReadKey(true);
+            ConsoleKeyInfo ch = _readKey();
             switch (ch.Key)
             {
                 case ConsoleKey.Enter when sb.Length == 0:
@@ -49,14 +60,15 @@ public sealed class IntDataInput : DataInput
                     if (sb.Length > 0)
                     {
                         sb.Remove(sb.Length - 1, 1);
-                        ClearCurrentInput(promptLength);
+                        _clearCurrentInput(promptLength);
                         Console.Write(sb.ToString());
                     }
 
                     break;
             }
 
-            string? key = ch.Key.IntValue();
+            //მინუსი მხოლოდ პირველ სიმბოლოდ მიიღება, რომ უარყოფითი რიცხვის (მაგ. -1) შეყვანაც შეიძლებოდეს
+            string? key = sb.Length == 0 && ch.KeyChar == '-' ? "-" : ch.Key.IntValue();
             if (key == null)
             {
                 continue;
