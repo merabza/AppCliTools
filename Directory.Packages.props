@@ -7,16 +7,16 @@
     <PackageVersion Include="DatabaseTools.DbTools" Version="1.0.9832.25843" />
     <PackageVersion Include="Figgle.Fonts" Version="0.6.6" />
     <PackageVersion Include="LanguageExt.Core" Version="4.4.9" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />
     <PackageVersion Include="Moq" Version="4.21.0" />
     <PackageVersion Include="OneOf" Version="3.0.271" />
     <PackageVersion Include="ParametersManagement.LibApiClientParameters" Version="1.0.9832.25885" />
     <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9832.25885" />
     <PackageVersion Include="ParametersManagement.LibFileParameters" Version="1.0.9832.25885" />
     <PackageVersion Include="ParametersManagement.LibParameters" Version="1.0.9832.25885" />
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="SystemTools.BackgroundTasks" Version="1.0.9832.25741" />
     <PackageVersion Include="SystemTools.SharedKernel" Version="1.0.9832.25741" />
     <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9832.25741" />
@@ -28,8 +28,8 @@
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.assert" Version="2.9.3" />
     <PackageVersion Include="xunit.extensibility.core" Version="2.9.3" />
-    <PackageVersion Include="coverlet.collector" Version="10.1.0" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 </Project>
