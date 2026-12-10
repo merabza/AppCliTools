@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <PackageReference Include="SystemTools.SystemToolsShared" />
+    <InternalsVisibleTo Include="AppCliTools.LibDataInput.Tests" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="AppCliTools.LibDataInput.Tests" />
+    <ProjectReference Include="..\..\SystemTools\SystemTools.SystemToolsShared\SystemTools.SystemToolsShared.csproj" />
   </ItemGroup>
 </Project>
