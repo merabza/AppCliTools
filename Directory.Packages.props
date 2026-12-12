@@ -21,9 +21,9 @@
     <PackageVersion Include="SystemTools.SharedKernel" Version="1.0.9839.31113" />
     <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9839.31113" />
     <PackageVersion Include="SystemTools.TestApiContracts" Version="1.0.9839.31113" />
-    <PackageVersion Include="ToolsManagement.ApiClientsManagement" Version="1.0.9840.39857" />
-    <PackageVersion Include="ToolsManagement.DatabasesManagement" Version="1.0.9840.39857" />
-    <PackageVersion Include="ToolsManagement.FileManagersMain" Version="1.0.9840.39857" />
+    <PackageVersion Include="ToolsManagement.ApiClientsManagement" Version="1.0.9842.39503" />
+    <PackageVersion Include="ToolsManagement.DatabasesManagement" Version="1.0.9842.39503" />
+    <PackageVersion Include="ToolsManagement.FileManagersMain" Version="1.0.9842.39503" />
     <PackageVersion Include="WebAgentContracts.WebAgentDatabasesApiContracts" Version="1.0.9840.39827" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.assert" Version="2.9.3" />
