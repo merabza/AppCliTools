@@ -15,7 +15,7 @@
     <ItemGroup>
       <PackageReference Include="DatabaseTools.DbTools" />
       <PackageReference Include="ParametersManagement.LibDatabaseParameters" />
-      <PackageReference Include="ToolsManagement.DatabasesManagement" />
+      <ProjectReference Include="..\..\ToolsManagement\ToolsManagement.DatabasesManagement\ToolsManagement.DatabasesManagement.csproj" />
       <PackageReference Include="WebAgentContracts.WebAgentDatabasesApiContracts" />
     </ItemGroup>
 
